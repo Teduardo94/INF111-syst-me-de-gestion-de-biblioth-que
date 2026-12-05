@@ -1,6 +1,7 @@
 package controleur;
 
 import gestionnaireBibliotheque.GestionnaireBibliotheque;
+import vue.MiniServeurBibliothequeUI;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;

@@ -2,16 +2,19 @@ package controleur;
 
 import gestionnaireBibliotheque.GestionnaireBibliotheque;
 import gestionnaireBibliotheque.Utilisateur;
+import vue.InfosUtilisateurDialogue;
+import vue.PanneauUtilisateurs;
+import vue.MiniServeurBibliothequeUI;
 
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
 public class EcouteurListeUtilisateurs extends MouseAdapter {
-    private final MiniServerBibliothequeUI fenetrePrincipale;
+    private final MiniServeurBibliothequeUI fenetrePrincipale;
     private final PanneauUtilisateurs panneauUtilisateurs;
     private final GestionnaireBibliotheque gestionnaireBibliotheque;
 
-    public EcouteurListeUtilisateurs(MiniServerBibliothequeUI fenetrePrincipale,
+    public EcouteurListeUtilisateurs(MiniServeurBibliothequeUI fenetrePrincipale,
                                      PanneauUtilisateurs panneauUtilisateurs,
                                      GestionnaireBibliotheque gestionnaireBibliotheque) {
         this.fenetrePrincipale = fenetrePrincipale;
@@ -26,7 +29,7 @@ public class EcouteurListeUtilisateurs extends MouseAdapter {
             Utilisateur utilisateur = panneauUtilisateurs.getUtilisateurA(ligne);
 
             if(utilisateur != null){
-                InfoUtilisateurDialogue dialogue = new InfoUtilisateurDialogue(
+                InfosUtilisateurDialogue dialogue = new InfosUtilisateurDialogue(
                         fenetrePrincipale,gestionnaireBibliotheque,utilisateur.getId()
                 );
                 dialogue.setVisible(true);
